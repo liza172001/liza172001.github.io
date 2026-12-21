@@ -8,49 +8,100 @@
 const PROJECTS = [
   {
     id: "hamadidac",
-    title: "Hamadidac Admin Portal",
-    subtitle: "A hand-built PHP admin portal for a school science supplier",
-    summary: "An internal portal where staff keep a science-equipment catalogue up to date: categories, products, availability and customer accounts. PHP and MySQL with a hand-written MVC, no framework.",
+    title: "Hamadidac Portal",
+    subtitle: "A hand-built PHP portal for a school science supplier: admin back office and customer ordering",
+    summary: "Staff manage the catalogue, customer accounts and orders; schools browse the catalogue, fill a cart and send order requests. PHP and MySQL with a hand-written MVC, no framework.",
     cover: "images/hd-landing.jpg",
     screens: [
       { src: "images/hd-landing.jpg", caption: "Public homepage" },
-      { src: "images/hd-home.jpg", caption: "Admin home" },
-      { src: "images/hd-products.jpg", caption: "Products: filters and pagination" },
-      { src: "images/hd-customers.jpg", caption: "Customer accounts" },
-      { src: "images/hd-categories.jpg", caption: "Product categories" },
-      { src: "images/hd-login.jpg", caption: "Sign in" }
+      { src: "images/hd-admin-home.jpg", caption: "Admin home" },
+      { src: "images/hd-catalogue.jpg", caption: "Customer catalogue" },
+      { src: "images/hd-cart.jpg", caption: "Cart and order request" },
+      { src: "images/hd-order.jpg", caption: "Admin: order details" },
+      { src: "images/hd-products.jpg", caption: "Admin: products" }
     ],
     tags: ["PHP 8", "MySQL", "MVC", "PDO", "Security", "Responsive"],
     type: "Course project · CST8268, Algonquin College",
     team: "Project manager & developer",
     platform: "Web app",
     links: { live: "", code: "" },   // EDIT: add the GitHub repo link if it's public
-    purpose: "Hamadidac supplies scientific and teaching equipment to schools and laboratories in Algeria (Béjaïa). This portal is where staff sign in to keep the catalogue current. The scope, agreed with my professor, is administration only: no customer catalogue, orders or payments.",
-    challenge: "Building a secure, well-organized app without a framework: routing, sessions, roles, CSRF protection and file uploads all had to be written and understood from scratch.",
+    purpose: "Hamadidac supplies scientific and teaching equipment to schools and laboratories in Algeria (Béjaïa). The portal has two sides: staff sign in to keep the catalogue, customer accounts and orders up to date, and customer schools sign in to browse the catalogue, fill a cart and send an order request.",
+    challenge: "Building a secure, well-organized app without a framework, with two kinds of users who must never see each other's pages: routing, sessions, roles, CSRF protection, uploads and safe order handling all written and understood from scratch.",
     role: [
-      "Managed the project and built the app, from flow diagrams, mock-up and technical spec to the working demo",
-      "Wrote the MVC structure by hand: one entry point, a router, controllers, PDO models and views",
-      "Designed the 5-table MySQL database (roles, administrators, categories, products, customers)",
-      "Did a design pass: real company content on the public homepage, a denser admin home, responsive down to 390 px"
+      "Managed the project and built the app, from flow diagrams, mock-up and technical spec to the final demo",
+      "Wrote the MVC structure by hand: one entry point, a router, 11 controllers, PDO models and views",
+      "Designed the MySQL database: roles, administrators, categories, products, customers, cart items, orders and order lines",
+      "Grew the scope past the original plan: added the customer catalogue, cart, order requests and admin order management",
+      "Redesigned the interface with a top navigation bar, real company content and product photos, responsive down to 390 px",
+      "Presented it at Algonquin's Fall Technology Project Showcase and in the final course demo"
     ],
     stack: [
       { layer: "Language", choice: "PHP 8, no framework" },
       { layer: "Database", choice: "MySQL via PDO, real prepared statements" },
       { layer: "Server", choice: "Apache on XAMPP, .htaccess sends every request to index.php" },
       { layer: "Architecture", choice: "Hand-written MVC: Router → Auth → CSRF → controller → model → view" },
-      { layer: "Front end", choice: "HTML, CSS and vanilla JavaScript, IBM Plex type" }
+      { layer: "Front end", choice: "HTML, CSS and vanilla JavaScript (live search, filters, image drop zone)" }
     ],
     highlights: [
-      { title: "Role checked on every request", text: "The portal never trusts a role stored in the session. It reloads the account from the database on every admin route, so a deactivated account loses access immediately." },
-      { title: "Security built in", text: "30-minute idle timeout, session ID regenerated at login, a CSRF token on every POST compared in constant time, prepared statements everywhere and server-side validation." },
-      { title: "Safe image uploads", text: "Uploaded files are opened and checked for their real type, not their extension, and capped at 2 MB." },
+      { title: "Two portals, one secure sign-in", text: "Administrators and customers sign in on the same page but land in separate areas. Every admin route reloads the account from the database and checks its role, so a deactivated account loses access immediately." },
+      { title: "Orders that can't be half-saved", text: "Sending a cart locks its lines, re-reads current prices and availability, copies them into the order and empties the cart in one database transaction. If anything fails, everything is rolled back." },
+      { title: "Security built in", text: "30-minute idle timeout, session ID regenerated at sign-in, a CSRF token on every POST compared in constant time, prepared statements everywhere, server-side validation, and uploaded images checked for their real type and capped at 2 MB." },
       { title: "Accessible and responsive", text: "Works down to 390 px wide, with visible keyboard focus and reduced motion respected." }
     ],
     tools: ["PHP", "MySQL", "PDO", "Apache", "XAMPP", "phpMyAdmin", "JavaScript", "Git"],
-    skills: ["MVC architecture", "Web security", "Database design", "Project management", "Accessibility"],
+    skills: ["MVC architecture", "Web security", "Database transactions", "Database design", "Project management"],
     outcome: [
-      "A complete admin portal: sign in with roles, home dashboard, categories, products with image upload, and customer accounts",
+      "A complete portal: admin home, categories, products with images, customer accounts and order management, plus a customer catalogue, cart and order history",
+      "Presented at the Fall Technology Project Showcase (December 2026) and the final CST8268 demo",
       "A real understanding of what frameworks do for you, from routing and sessions to CSRF, because I built each piece myself"
+    ]
+  },
+  {
+    id: "gradebook",
+    title: "Build and Breach: GradeBook",
+    subtitle: "A secure grade book that another group tried to break into",
+    summary: "A group security project in two phases: build a grade book that holds up against attack, then try to break another group's. A JSON API and a PHP website talking only over HTTPS, in Docker.",
+    cover: "images/bb-grades.jpg",
+    screens: [
+      { src: "images/bb-grades.jpg", caption: "Teacher: grades for an assignment" },
+      { src: "images/bb-student.jpg", caption: "Student: my grades" },
+      { src: "images/bb-admin-users.jpg", caption: "Admin: users" },
+      { src: "images/bb-grade-edit.jpg", caption: "Teacher: score, comment and feedback file" },
+      { src: "images/bb-course.jpg", caption: "Admin: course" },
+      { src: "images/bb-login.jpg", caption: "Login" }
+    ],
+    tags: ["PHP", "REST API", "Docker", "HTTPS", "OWASP", "Security testing"],
+    type: "Group project · Algonquin College, Fall 2026",
+    team: "Group project",
+    platform: "Web app + JSON API",
+    links: { live: "", code: "" },
+    purpose: "A grade book for a school: admins manage users and courses, teachers enter grades, comments and feedback files for their own courses, and students see only their own results. The course brief was to build it secure (Phase 1), attack another group's version (Phase 2), then fix what the attackers found (Phase 3).",
+    challenge: "Every rule had to hold against other students who knew the brief, the seed accounts and our code. No framework was allowed: every security control had to be written by the group.",
+    role: [
+      "Led the website (client): chose its design and built it with AI assistance, with every step logged in the project's AI log as the brief required",
+      "Ran and tested the website in Docker against the real API, and shared it with the group through a pull request",
+      "Reviewed the merged code and found what was still missing for Phase 1",
+      "In Phase 2, attacked another group's grade book and recorded each attempt in an attack log"
+    ],
+    stack: [
+      { layer: "API", choice: "Plain PHP, SQLite (STRICT tables) through PDO, hand-written ORM" },
+      { layer: "Website", choice: "PHP, MVC, server-rendered forms, no JavaScript, custom CSS" },
+      { layer: "Transport", choice: "HTTPS only; the website verifies the API's certificate" },
+      { layer: "Runtime", choice: "Docker Compose: API, website and Mailpit for email" },
+      { layer: "Tests", choice: "Pest unit and feature tests, plus tests against the real containers" }
+    ],
+    highlights: [
+      { title: "Deny by default", text: "The API decides who may call a route from its first segment (admin, teacher or student) and checks every object belongs to the caller. Anything not allowed gets the same 404, so an attacker can't tell \"doesn't exist\" from \"not yours\"." },
+      { title: "Only prepared SQL, enforced", text: "The database connection refuses any unprepared query, and a test scans the code for shortcuts. Ids are random UUIDs and uploaded files get random names with no extension." },
+      { title: "Hardened website", text: "__Host- session cookie (Secure, HttpOnly, SameSite=Strict), a CSRF token on every form, every value encoded on output, and a Content Security Policy that allows no scripts at all." },
+      { title: "Survived the breach", text: "The other group made 58 attempts. 53 failed (SQL injection, XSS, CSRF, uploads, sessions, authorization). The 5 that worked traced back to one leaked admin password, and each step of that chain was fixed at its root cause." }
+    ],
+    tools: ["PHP", "SQLite", "Docker", "Apache", "Pest", "Git & GitHub", "VS Code"],
+    skills: ["Web security", "OWASP Top 10", "Threat modelling (STRIDE)", "Penetration testing", "Team collaboration"],
+    outcome: [
+      "Built and documented: STRIDE threat model, OWASP Top 10 checklist, security testing report and 250+ automated tests",
+      "Phase 3: a remediation report on the three findings, with each fix verified against the original exploit",
+      "Learned to think like an attacker: the weak point wasn't the code we hardened, it was a password left in the tests"
     ]
   },
   {
@@ -127,7 +178,6 @@ const PROJECTS = [
     purpose: "SaveUp is a personal budgeting app. You set a starting balance, log income and expenses by category, and create savings goals you can move money into and out of. The dashboard shows your current balance, progress on each goal and your recent activity.",
     challenge: "The capstone theme was security, so it couldn't be an afterthought. A money app also has to keep balances correct, even when two requests try to change the same account at the same time.",
     role: [
-      "[EDIT: the parts you built yourself, e.g. the email login code, the goals feature, the dashboard UI]",
       "Worked in a four-person team with Git, splitting features and reviewing each other's code",
       "Built pages as Livewire components: a PHP class plus a Blade view, no separate JavaScript framework"
     ],
