@@ -478,8 +478,8 @@ const UI = {
     prev: "Previous", next: "Next", others: "Other projects", close: "Close",
     copy: "Copy email", copied: "Copied", selected: "Selected. Press Ctrl+C",
     switchTo: "FR", switchLabel: "Afficher le site en français", switchLang: "fr",
-    pageTitle: "Liza Hamadi | Web Developer",
-    pageDesc: "Liza Hamadi, web developer in Ottawa. Projects, skills and contact."
+    pageTitle: "Liza Hamadi | Full-Stack Developer",
+    pageDesc: "Liza Hamadi, full-stack developer in Ottawa. Projects, skills and contact."
   },
   fr: {
     viewDetails: "Voir le projet", more: n => `+${n} autres`, project: "Projet",
@@ -491,19 +491,19 @@ const UI = {
     prev: "Précédent", next: "Suivant", others: "Autres projets", close: "Fermer",
     copy: "Copier le courriel", copied: "Copié", selected: "Sélectionné. Appuyez sur Ctrl+C",
     switchTo: "EN", switchLabel: "View the site in English", switchLang: "en",
-    pageTitle: "Liza Hamadi | Développeuse web",
-    pageDesc: "Liza Hamadi, développeuse web à Ottawa. Projets, compétences et contact.",
+    pageTitle: "Liza Hamadi | Développeuse full-stack",
+    pageDesc: "Liza Hamadi, développeuse full-stack à Ottawa. Projets, compétences et contact.",
     page: {
       "skip": "Aller au contenu principal",
       "nav.work": "Projets", "nav.about": "À propos", "nav.skills": "Compétences", "nav.contact": "Contact",
-      "hero.kicker": "Développeuse web",
+      "hero.kicker": "Développeuse full-stack",
       "hero.title": "Je crée des applications web propres et sécurisées<br><span>du design à la base de données.</span>",
       "work.label": "Travaux choisis", "work.title": "Projets",
       "work.lead": "Ouvrez un projet pour voir toute l'histoire : le problème, mon rôle, comment je l'ai construit et le résultat.",
       "about.label": "À propos", "about.title": "Bonjour, moi c'est Liza.",
-      "about.copy": `<p>Je suis développeuse web et je termine le diplôme <strong>Développement Web et applications Internet</strong> au Collège Algonquin, que j'obtiendrai en décembre 2026.</p>
-        <p>De janvier à août 2026, j'ai travaillé à distance comme <strong>stagiaire coop en développement web à l'ACPM</strong>, où j'ai pu construire pour de vrais utilisateurs aux côtés d'une équipe de développement professionnelle.</p>
-        <p>J'aime les interfaces claires et accessibles, et mener un projet des premières maquettes filaires jusqu'au produit fini.</p>
+      "about.copy": `<p>Je suis développeuse full-stack, diplômée en <strong>Développement Web et applications Internet</strong> du Collège Algonquin (décembre 2026).</p>
+        <p>De janvier à août 2026, j'ai travaillé à distance comme <strong>stagiaire coop en développement web à l'ACPM</strong>, où j'ai pu construire pour de vrais utilisateurs aux côtés d'une équipe de développement professionnelle. Depuis août 2026, je travaille aussi à temps partiel comme <strong>assistante en design UI/UX chez PerPalate</strong>, où j'aide les fondateurs à concevoir la nouvelle image de leur café d'Ottawa.</p>
+        <p>Je construis les deux côtés d'une application web, de la base de données et de la sécurité jusqu'à l'interface que les gens utilisent, et j'aime mener un projet des premières maquettes filaires jusqu'au produit fini.</p>
         <p>Je cherche un poste de développeuse junior où je pourrai continuer d'apprendre et livrer un travail qui compte. En dehors du code, vous me trouverez au <strong>volleyball</strong> ou en <strong>randonnée</strong>.</p>`,
       "skills.label": "Compétences", "skills.title": "Avec quoi je travaille",
       "skills.catalog": `<div class="group" style="--c:var(--violet)"><h3>Front-end</h3><ul><li>HTML et CSS</li><li>JavaScript</li><li>React et Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Accessibilité</li></ul></div>
@@ -511,7 +511,7 @@ const UI = {
       <div class="group" style="--c:var(--coral)"><h3>Outils</h3><ul><li>Git et GitHub</li><li>VS Code</li><li>Docker</li><li>Figma</li></ul></div>
       <div class="group" style="--c:var(--lilac)"><h3>Savoir-être</h3><ul><li>Service à la clientèle</li><li>Travail d'équipe à distance</li><li>Communication claire</li></ul></div>`,
       "contact.label": "Contact", "contact.title": "Travaillons ensemble.",
-      "contact.lead": "Je cherche un poste de développeuse junior à partir de décembre 2026. Le courriel est le moyen le plus rapide de me joindre.",
+      "contact.lead": "Je cherche un poste de développeuse full-stack ou web junior. Le courriel est le moyen le plus rapide de me joindre.",
       "contact.copy": "Copier le courriel", "contact.resume": "CV (PDF, en anglais)",
       "footer.made": "Codé à la main en HTML, CSS et JavaScript",
       "cs.back": "Retour au portfolio"
