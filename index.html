@@ -11,19 +11,21 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to main content</a>
 
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top"><span aria-hidden="true">LH</span>Liza Hamadi</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#work" data-i18n="nav.work">Work</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
     </nav>
+    <!-- Language switch: shows the other language -->
+    <button class="lang-btn" id="lang" type="button" lang="fr" aria-label="Afficher le site en français">FR</button>
   </div>
 </header>
 
@@ -31,19 +33,19 @@
   <!-- ================= HERO ================= -->
   <section class="wrap hero" id="top" aria-labelledby="hero-title">
     <div class="hero-grid" aria-hidden="true"></div>
-    <p class="hero-kicker">Web developer</p>
+    <p class="hero-kicker" data-i18n="hero.kicker">Web developer</p>
     <!-- EDIT: say it your way -->
-    <h1 id="hero-title">I build clean, secure web apps<br><span>from design to database.</span></h1>
+    <h1 id="hero-title" data-i18n="hero.title">I build clean, secure web apps<br><span>from design to database.</span></h1>
   </section>
 
   <!-- ================= PROJECTS ================= -->
   <section class="wrap section" id="work" aria-labelledby="work-title">
     <div class="section-head">
       <div>
-        <p class="label">Selected work</p>
-        <h2 class="big" id="work-title">Projects</h2>
+        <p class="label" data-i18n="work.label">Selected work</p>
+        <h2 class="big" id="work-title" data-i18n="work.title">Projects</h2>
       </div>
-      <p>Open a project to see the full story: the problem, my role, how I built it and the result.</p>
+      <p data-i18n="work.lead">Open a project to see the full story: the problem, my role, how I built it and the result.</p>
     </div>
     <!-- Filled from PROJECTS in script.js -->
     <div class="cards" id="projects"></div>
@@ -53,11 +55,11 @@
   <section class="wrap section" id="about" aria-labelledby="about-title">
     <div class="about">
       <div>
-        <p class="label">About me</p>
-        <h2 class="big" id="about-title">Hi, I'm Liza.</h2>
+        <p class="label" data-i18n="about.label">About me</p>
+        <h2 class="big" id="about-title" data-i18n="about.title">Hi, I'm Liza.</h2>
       </div>
       <!-- EDIT: rewrite in your own voice -->
-      <div class="about-copy">
+      <div class="about-copy" data-i18n="about.copy">
         <p>I'm a web developer finishing the <strong>Web Development &amp; Internet Applications</strong> diploma at Algonquin College, graduating in December 2026.</p>
         <p>From January to August 2026 I worked remotely as a <strong>Web Development Student co-op at CMPA</strong>, where I got to build for real users alongside a professional development team.</p>
         <p>I care about clean, accessible interfaces and enjoy taking a project from rough wireframes all the way to a finished product.</p>
@@ -68,10 +70,10 @@
 
   <!-- ================= SKILLS ================= -->
   <section class="wrap section" id="skills" aria-labelledby="skills-title">
-    <p class="label">Skills</p>
-    <h2 class="big" id="skills-title" style="margin-bottom:40px">What I work with</h2>
+    <p class="label" data-i18n="skills.label">Skills</p>
+    <h2 class="big" id="skills-title" style="margin-bottom:40px" data-i18n="skills.title">What I work with</h2>
     <!-- EDIT: keep only what you've really used -->
-    <div class="catalog">
+    <div class="catalog" data-i18n="skills.catalog">
       <div class="group" style="--c:var(--violet)"><h3>Front end</h3><ul><li>HTML &amp; CSS</li><li>JavaScript</li><li>React &amp; Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Accessibility</li></ul></div>
       <div class="group" style="--c:var(--teal)"><h3>Back end</h3><ul><li>Node.js</li><li>PHP &amp; Laravel</li><li>MySQL</li><li>REST APIs</li><li>PostgreSQL &amp; Prisma</li><li>Auth (JWT)</li></ul></div>
       <div class="group" style="--c:var(--coral)"><h3>Tools</h3><ul><li>Git &amp; GitHub</li><li>VS Code</li><li>Docker</li><li>Figma</li></ul></div>
@@ -81,28 +83,28 @@
 
   <!-- ================= CONTACT ================= -->
   <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
-    <p class="label">Contact</p>
-    <h2 id="contact-title">Let's work together.</h2>
-    <p class="contact-lead">I'm looking for junior developer roles starting after December 2026. Email is the fastest way to reach me.</p>
+    <p class="label" data-i18n="contact.label">Contact</p>
+    <h2 id="contact-title" data-i18n="contact.title">Let's work together.</h2>
+    <p class="contact-lead" data-i18n="contact.lead">I'm looking for junior developer roles starting after December 2026. Email is the fastest way to reach me.</p>
     <div class="mail">
       <!-- EDIT: your email -->
       <span class="addr" id="addr">lizahamadi27@gmail.com</span>
-      <button class="btn btn-main" id="copy" type="button">Copy email</button>
+      <button class="btn btn-main" id="copy" type="button" data-i18n="contact.copy">Copy email</button>
     </div>
     <div class="socials">
       <a href="https://www.linkedin.com/in/liza-hamadi" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/liza172001" target="_blank" rel="noopener">GitHub</a>
-      <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a href="resume.pdf" target="_blank" rel="noopener" data-i18n="contact.resume">Resume (PDF)</a>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Liza Hamadi</span><span>Hand-coded with HTML, CSS and JavaScript</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Liza Hamadi</span><span data-i18n="footer.made">Hand-coded with HTML, CSS and JavaScript</span></div></footer>
 
 <dialog class="panel" id="panel" aria-labelledby="cs-title">
   <div class="cs" id="cs">
     <div class="cs-bar">
-      <button class="back" type="button" id="cs-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back to portfolio</button>
+      <button class="back" type="button" id="cs-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span data-i18n="cs.back">Back to portfolio</span></button>
       <button class="icon-btn" type="button" id="cs-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div id="cs-content"></div>

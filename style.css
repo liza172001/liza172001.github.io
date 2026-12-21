@@ -260,3 +260,8 @@ body:has(dialog.panel[open]){overflow:hidden}
 .stack-table dd{margin:0;color:var(--soft)}
 @media (max-width:520px){.stack-table div{grid-template-columns:1fr;gap:4px}}
 
+
+/* ---------- Language switch (EN / FR) ---------- */
+.nav .wrap nav{margin-left:auto}
+.lang-btn{flex-shrink:0;min-width:44px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 13px var(--mono);letter-spacing:.06em;cursor:pointer;transition:border-color .2s,color .2s}
+.lang-btn:hover{border-color:var(--violet);color:var(--violet)}

@@ -172,7 +172,7 @@ const PROJECTS = [
     ],
     tags: ["Laravel 12", "Livewire 3", "PHP", "Tailwind CSS", "Security", "2FA"],
     type: "Capstone project · Algonquin College, Winter 2026",
-    team: "2-person team",
+    team: "4-person team",
     platform: "Web app",
     links: { live: "", code: "" },   // EDIT: add the GitHub repo link if it's public
     purpose: "SaveUp is a personal budgeting app. You set a starting balance, log income and expenses by category, and create savings goals you can move money into and out of. The dashboard shows your current balance, progress on each goal and your recent activity.",
@@ -210,9 +210,9 @@ const PROJECTS = [
     cover: ["images/fitforg/welcome.jpg", "images/fitforg/home.jpg", "images/fitforg/exercises.jpg", "images/fitforg/calendar.jpg", "images/fitforg/profile.jpg"],
     tags: ["UI design", "Figma", "Wireframing", "Design system", "Mobile"],
     type: "Academic project",       // EDIT if it was personal
-    team: "2-person team",           // EDIT if it was a team
+    team: "Solo project",           // EDIT if it was a team
     platform: "Mobile app",
-    links: { prototype: "", live: "", code: "" },   // EDIT: paste your Figma prototype link
+    links: { prototype: "https://www.figma.com/proto/O0109VLelTvQlzGBsCdSnr/FitForg?page-id=0%3A1&node-id=71-4&p=f&viewport=15%2C272%2C0.14&t=wkTqaeywUcaGwsTK-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=182%3A39", live: "", code: "" },   // EDIT: paste your Figma prototype link
     purpose: "FitForg helps people train with a plan made for them. New users pick their gender, age and weight, and the app uses that to suggest exercises at the right level (beginner, intermediate or expert). From there they can browse exercises, schedule workouts on a calendar and follow their progress.",
     challenge: "Getting enough information to personalize workouts without making sign-up feel long or boring. The answer was short onboarding steps with one question per screen and large, easy controls.",
     role: ["Designed the full app: onboarding, login, home, exercises, calendar and profile", "Sketched low-fidelity wireframes for every screen first", "Built a style guide with colours, Poppins type scale and reusable buttons", "Chose the images and wrote the content for every screen"],
@@ -268,6 +268,275 @@ const PROJECTS = [
     ]
   }
 ];
+
+/* =====================================================================
+   FRENCH VERSION OF THE PROJECTS
+   Only the text is here. Images, links and colours come from PROJECTS.
+   Lists of captions follow the same order as the English screenshots.
+   ===================================================================== */
+const PROJECTS_FR = {
+  hamadidac: {
+    title: "Portail Hamadidac",
+    subtitle: "Un portail PHP fait à la main pour un fournisseur de matériel scientifique scolaire : back-office et commandes clients",
+    summary: "Le personnel gère le catalogue, les comptes clients et les commandes; les écoles parcourent le catalogue, remplissent un panier et envoient des demandes de commande. PHP et MySQL avec un MVC écrit à la main, sans framework.",
+    screens: ["Page d'accueil publique", "Accueil de l'administration", "Catalogue client", "Panier et demande de commande", "Admin : détail d'une commande", "Admin : produits"],
+    tags: ["PHP 8", "MySQL", "MVC", "PDO", "Sécurité", "Responsive"],
+    type: "Projet de cours · CST8268, Collège Algonquin",
+    team: "Gestionnaire de projet et développeuse",
+    platform: "Application web",
+    purpose: "Hamadidac fournit du matériel scientifique et didactique aux écoles et aux laboratoires en Algérie (Béjaïa). Le portail a deux côtés : le personnel se connecte pour tenir à jour le catalogue, les comptes clients et les commandes, et les écoles clientes se connectent pour parcourir le catalogue, remplir un panier et envoyer une demande de commande.",
+    challenge: "Construire une application sécurisée et bien organisée sans framework, avec deux types d'utilisateurs qui ne doivent jamais voir les pages de l'autre : routage, sessions, rôles, protection CSRF, téléversements et commandes fiables, tout écrit et compris à partir de zéro.",
+    role: [
+      "J'ai géré le projet et construit l'application, des diagrammes de flux, de la maquette et de la spécification technique jusqu'à la démo finale",
+      "J'ai écrit la structure MVC à la main : un seul point d'entrée, un routeur, 11 contrôleurs, des modèles PDO et des vues",
+      "J'ai conçu la base de données MySQL : rôles, administrateurs, catégories, produits, clients, articles du panier, commandes et lignes de commande",
+      "J'ai élargi la portée au-delà du plan initial : catalogue client, panier, demandes de commande et gestion des commandes par l'administration",
+      "J'ai refait l'interface avec une barre de navigation en haut, le vrai contenu de l'entreprise et des photos de produits, responsive jusqu'à 390 px",
+      "Je l'ai présenté au Fall Technology Project Showcase d'Algonquin et à la démo finale du cours"
+    ],
+    stack: [
+      { layer: "Langage", choice: "PHP 8, sans framework" },
+      { layer: "Base de données", choice: "MySQL via PDO, vraies requêtes préparées" },
+      { layer: "Serveur", choice: "Apache sur XAMPP, .htaccess envoie chaque requête à index.php" },
+      { layer: "Architecture", choice: "MVC écrit à la main : Router → Auth → CSRF → contrôleur → modèle → vue" },
+      { layer: "Front-end", choice: "HTML, CSS et JavaScript natif (recherche en direct, filtres, zone de dépôt d'images)" }
+    ],
+    highlights: [
+      { title: "Deux portails, une connexion sécurisée", text: "Les administrateurs et les clients se connectent sur la même page mais arrivent dans des espaces séparés. Chaque route d'administration recharge le compte depuis la base de données et vérifie son rôle : un compte désactivé perd l'accès immédiatement." },
+      { title: "Des commandes jamais à moitié enregistrées", text: "L'envoi d'un panier verrouille ses lignes, relit les prix et la disponibilité actuels, les copie dans la commande et vide le panier en une seule transaction. Si quelque chose échoue, tout est annulé." },
+      { title: "La sécurité intégrée", text: "Expiration après 30 minutes d'inactivité, identifiant de session régénéré à la connexion, jeton CSRF sur chaque POST comparé en temps constant, requêtes préparées partout, validation côté serveur, et images téléversées vérifiées selon leur vrai type et limitées à 2 Mo." },
+      { title: "Accessible et responsive", text: "Fonctionne jusqu'à 390 px de large, avec un focus clavier visible et le respect du mouvement réduit." }
+    ],
+    skills: ["Architecture MVC", "Sécurité web", "Transactions de base de données", "Conception de bases de données", "Gestion de projet"],
+    outcome: [
+      "Un portail complet : accueil admin, catégories, produits avec images, comptes clients et gestion des commandes, plus un catalogue client, un panier et un historique de commandes",
+      "Présenté au Fall Technology Project Showcase (décembre 2026) et à la démo finale du cours CST8268",
+      "Une vraie compréhension de ce qu'un framework fait pour nous, du routage aux sessions et au CSRF, parce que j'ai construit chaque pièce moi-même"
+    ]
+  },
+  gradebook: {
+    title: "Build and Breach : GradeBook",
+    subtitle: "Un carnet de notes sécurisé qu'une autre équipe a essayé de pirater",
+    summary: "Un projet de sécurité en équipe, en deux phases : construire un carnet de notes qui résiste aux attaques, puis tenter de pirater celui d'une autre équipe. Une API JSON et un site PHP qui communiquent uniquement en HTTPS, dans Docker.",
+    screens: ["Enseignant : notes d'un travail", "Étudiant : mes notes", "Admin : utilisateurs", "Enseignant : note, commentaire et fichier de rétroaction", "Admin : cours", "Connexion"],
+    tags: ["PHP", "API REST", "Docker", "HTTPS", "OWASP", "Tests de sécurité"],
+    type: "Projet d'équipe · Collège Algonquin, automne 2026",
+    team: "Projet d'équipe",
+    platform: "Application web + API JSON",
+    purpose: "Un carnet de notes pour une école : les admins gèrent les utilisateurs et les cours, les enseignants entrent les notes, commentaires et fichiers de rétroaction de leurs propres cours, et les étudiants ne voient que leurs propres résultats. Le cours demandait de le construire de façon sécurisée (phase 1), d'attaquer la version d'une autre équipe (phase 2), puis de corriger ce que les attaquants avaient trouvé (phase 3).",
+    challenge: "Chaque règle devait tenir face à d'autres étudiants qui connaissaient l'énoncé, les comptes de démonstration et notre code. Aucun framework n'était permis : chaque contrôle de sécurité devait être écrit par l'équipe.",
+    role: [
+      "J'ai dirigé le site web (client) : j'ai choisi son design et je l'ai construit avec l'aide de l'IA, chaque étape étant consignée dans le journal IA du projet comme l'exigeait l'énoncé",
+      "J'ai lancé et testé le site dans Docker avec la vraie API, puis je l'ai partagé avec l'équipe par une pull request",
+      "J'ai révisé le code fusionné et repéré ce qui manquait encore pour la phase 1",
+      "En phase 2, j'ai attaqué le carnet de notes d'une autre équipe et consigné chaque tentative dans un journal d'attaques"
+    ],
+    stack: [
+      { layer: "API", choice: "PHP natif, SQLite (tables STRICT) via PDO, ORM écrit à la main" },
+      { layer: "Site web", choice: "PHP, MVC, formulaires générés côté serveur, aucun JavaScript, CSS sur mesure" },
+      { layer: "Transport", choice: "HTTPS uniquement; le site vérifie le certificat de l'API" },
+      { layer: "Exécution", choice: "Docker Compose : API, site web et Mailpit pour les courriels" },
+      { layer: "Tests", choice: "Tests unitaires et fonctionnels Pest, plus des tests sur les vrais conteneurs" }
+    ],
+    highlights: [
+      { title: "Tout refuser par défaut", text: "L'API décide qui peut appeler une route selon son premier segment (admin, enseignant ou étudiant) et vérifie que chaque objet appartient à l'appelant. Tout ce qui n'est pas permis reçoit le même 404 : un attaquant ne peut pas distinguer « n'existe pas » de « pas à vous »." },
+      { title: "Uniquement du SQL préparé, imposé", text: "La connexion à la base refuse toute requête non préparée, et un test parcourt le code à la recherche de raccourcis. Les identifiants sont des UUID aléatoires et les fichiers téléversés reçoivent des noms aléatoires sans extension." },
+      { title: "Un site web renforcé", text: "Cookie de session __Host- (Secure, HttpOnly, SameSite=Strict), jeton CSRF dans chaque formulaire, chaque valeur encodée à l'affichage, et une Content Security Policy qui n'autorise aucun script." },
+      { title: "Il a résisté à l'attaque", text: "L'autre équipe a fait 58 tentatives. 53 ont échoué (injection SQL, XSS, CSRF, téléversements, sessions, autorisations). Les 5 qui ont réussi venaient d'un seul mot de passe admin divulgué, et chaque étape de cette chaîne a été corrigée à la racine." }
+    ],
+    skills: ["Sécurité web", "OWASP Top 10", "Modélisation des menaces (STRIDE)", "Tests d'intrusion", "Travail d'équipe"],
+    outcome: [
+      "Construit et documenté : modèle de menaces STRIDE, liste de contrôle OWASP Top 10, rapport de tests de sécurité et plus de 250 tests automatisés",
+      "Phase 3 : un rapport de correction des trois failles, chaque correctif vérifié contre l'attaque d'origine",
+      "J'ai appris à penser comme un attaquant : le point faible n'était pas le code qu'on avait renforcé, mais un mot de passe oublié dans les tests"
+    ]
+  },
+  northbridge: {
+    subtitle: "Un site web complet pour une agence de marketing d'influence",
+    summary: "Une plateforme Next.js qui met en relation des marques et des créateurs vérifiés : candidatures des marques et des créateurs, répertoire de créateurs, services, études de cas et blogue, avec base de données, authentification et courriels.",
+    screens: ["Accueil : en-tête avec des fiches de créateurs", "Ce que nous faisons", "Réseau de créateurs", "Études de cas", "Pour les influenceurs", "Formulaire de prise de rendez-vous"],
+    type: "Projet personnel · En cours",
+    team: "Projet solo",
+    platform: "Application web",
+    links: { liveLabel: "Voir le site (en cours)" },
+    purpose: "NorthBridge est une agence de marketing d'influence qui jumelle des marques avec des créateurs vérifiés, gère les campagnes de A à Z et en présente les résultats. Le site doit parler à deux publics à la fois : les marques qui cherchent des créateurs, et les créateurs qui cherchent des partenariats justes et réguliers.",
+    challenge: "Construire un seul site qui sert à la fois de site marketing et de vraie application, avec des formulaires qui enregistrent dans une base de données, envoient des courriels et se trouvent derrière un accès sécurisé par rôle, tout en restant rapide et soigné.",
+    role: [
+      "J'ai conçu et construit tout le site moi-même, front-end et back-end",
+      "J'ai créé un système de design sur mesure en bleu marine et bleu électrique avec Tailwind CSS",
+      "J'ai construit les parcours de candidature des marques et des créateurs, avec une validation partagée entre le client et le serveur",
+      "J'ai mis en place la base de données, l'authentification par rôle, les courriels transactionnels et le déploiement"
+    ],
+    stack: [
+      { layer: "Framework", choice: "Next.js 14 (App Router, React 18, TypeScript)" },
+      { layer: "Styles", choice: "Tailwind CSS avec un système de design sur mesure bleu marine / bleu électrique" },
+      { layer: "Animation", choice: "Framer Motion (respecte le réglage de mouvement réduit)" },
+      { layer: "Base de données", choice: "PostgreSQL via Prisma (compatible Supabase)" },
+      { layer: "Authentification", choice: "Sessions JWT sur mesure (jose) + bcryptjs, accès par rôle" },
+      { layer: "Courriels", choice: "Resend, avec repli sur la console en développement" },
+      { layer: "Validation", choice: "Zod, un seul schéma partagé par le client et le serveur" },
+      { layer: "Fichiers", choice: "Stockage local privé (Supabase Storage en production)" },
+      { layer: "Déploiement", choice: "Vercel + Postgres géré" }
+    ],
+    highlights: [
+      { title: "Un schéma, deux côtés", text: "Les schémas Zod sont partagés par les formulaires et l'API : les mêmes règles vérifient les données dans le navigateur et sur le serveur, sans validation en double." },
+      { title: "Une authentification faite maison", text: "Les sessions sont des JWT signés (jose), avec des mots de passe hachés par bcrypt et un accès par rôle, plutôt qu'un service d'authentification tout fait." },
+      { title: "Des animations qui respectent les utilisateurs", text: "Les animations Framer Motion se désactivent automatiquement pour les personnes qui préfèrent moins de mouvement." },
+      { title: "Fonctionne en local comme en production", text: "En développement, les courriels s'affichent dans la console et les fichiers vont dans un stockage local : l'application tourne partout sans configuration supplémentaire." }
+    ],
+    skills: ["Développement full-stack", "Authentification et sécurité", "Conception de bases de données", "Systèmes de design", "Accessibilité"],
+    outcome: [
+      "Un vrai site, construit pour une vraie agence, que j'ai conçu, développé et déployé moi-même",
+      "Une expérience concrète de toute la pile : interface, routes d'API, base de données, authentification, courriels et déploiement",
+      "Toujours en évolution : je continue d'ajouter des fonctionnalités et de peaufiner"
+    ]
+  },
+  saveup: {
+    subtitle: "Une application de budget personnel construite en pensant d'abord à la sécurité",
+    summary: "Une application de budget Laravel + Livewire : noter ses revenus et dépenses, créer des objectifs d'épargne et suivre ses progrès, derrière une connexion à deux facteurs par courriel.",
+    screens: ["Tableau de bord", "Transactions", "Objectifs d'épargne", "Détail et historique d'un objectif", "Ajouter une transaction", "Connexion"],
+    tags: ["Laravel 12", "Livewire 3", "PHP", "Tailwind CSS", "Sécurité", "2FA"],
+    type: "Projet de synthèse · Collège Algonquin, hiver 2026",
+    team: "Équipe de 4",
+    platform: "Application web",
+    purpose: "SaveUp est une application de budget personnel. On définit un solde de départ, on note ses revenus et dépenses par catégorie, et on crée des objectifs d'épargne dans lesquels on peut déposer ou retirer de l'argent. Le tableau de bord montre le solde actuel, la progression de chaque objectif et l'activité récente.",
+    challenge: "Le thème du projet de synthèse était la sécurité : elle ne pouvait pas être pensée après coup. Une application d'argent doit aussi garder des soldes exacts, même quand deux requêtes essaient de modifier le même compte en même temps.",
+    role: [
+      "J'ai travaillé dans une équipe de quatre avec Git, en répartissant les fonctionnalités et en révisant le code des autres",
+      "J'ai construit des pages en composants Livewire : une classe PHP plus une vue Blade, sans framework JavaScript séparé"
+    ],
+    stack: [
+      { layer: "Framework", choice: "Laravel 12 + Livewire 3 sur PHP 8.2+" },
+      { layer: "Vues", choice: "Blade + Tailwind CSS, compilé avec Vite" },
+      { layer: "Authentification", choice: "Laravel Fortify + code à usage unique par courriel (2FA)" },
+      { layer: "Base de données", choice: "ORM Eloquent, SQLite en développement" },
+      { layer: "Interactivité", choice: "Composants Livewire côté serveur, aucune API séparée" }
+    ],
+    highlights: [
+      { title: "Connexion à deux facteurs par courriel", text: "Après un bon mot de passe, l'application envoie par courriel un code à 6 chiffres qui expire après 10 minutes. Le code est stocké haché avec bcrypt, jamais en clair, et un middleware sur mesure bloque chaque page tant qu'il n'est pas vérifié. Les connexions sont limitées à 5 essais par minute par courriel et par adresse IP." },
+      { title: "Des mouvements d'argent fiables", text: "Déposer dans un objectif ou en retirer se fait dans une transaction de base de données, avec un verrou sur l'utilisateur et sur l'objectif. Le solde est vérifié sous le verrou, les dépôts sont plafonnés à ce qui reste, et chaque mouvement laisse une trace d'audit." },
+      { title: "Une architecture simple", text: "Pas d'API ni de framework front-end séparés : Livewire gère l'interactivité côté serveur, ce qui garde chaque page petite et facile à suivre." }
+    ],
+    skills: ["Authentification sécurisée", "Transactions de base de données", "Concurrence", "Travail d'équipe", "MVC"],
+    outcome: [
+      "Une application de budget fonctionnelle avec connexion sécurisée, objectifs et historique complet des transactions",
+      "J'ai appris à traiter la sécurité et l'exactitude des données comme des exigences de conception, pas comme des extras",
+      "Ce que j'améliorerais ensuite : donner aux transactions ordinaires les mêmes verrous et vérifications de propriété que les objectifs, et passer à PostgreSQL ou MySQL pour que les verrous s'appliquent vraiment (SQLite les ignore)"
+    ]
+  },
+  fitforg: {
+    subtitle: "Une application de mise en forme qui construit les entraînements autour de vous",
+    summary: "Une application mobile de mise en forme qui pose quelques questions rapides, puis propose un plan d'entraînement, une bibliothèque d'exercices, un calendrier et un suivi des progrès.",
+    tags: ["Design UI", "Figma", "Maquettes filaires", "Système de design", "Mobile"],
+    type: "Projet scolaire",
+    team: "Projet solo",
+    platform: "Application mobile",
+    purpose: "FitForg aide les gens à s'entraîner avec un plan fait pour eux. Les nouveaux utilisateurs choisissent leur genre, leur âge et leur poids, et l'application s'en sert pour suggérer des exercices au bon niveau (débutant, intermédiaire ou expert). Ensuite, ils peuvent parcourir les exercices, planifier leurs entraînements dans un calendrier et suivre leurs progrès.",
+    challenge: "Obtenir assez d'informations pour personnaliser les entraînements sans rendre l'inscription longue ou ennuyeuse. La réponse : de courtes étapes d'accueil, une question par écran, avec de grands contrôles faciles à utiliser.",
+    role: [
+      "J'ai conçu toute l'application : accueil, connexion, page principale, exercices, calendrier et profil",
+      "J'ai d'abord dessiné des maquettes filaires basse fidélité pour chaque écran",
+      "J'ai créé un guide de style avec les couleurs, l'échelle typographique Poppins et des boutons réutilisables",
+      "J'ai choisi les images et rédigé le contenu de chaque écran"
+    ],
+    wireframes: {
+      text: "J'ai commencé par des maquettes filaires basse fidélité pour planifier la mise en page et l'enchaînement de chaque écran avant d'ajouter les couleurs, les images et le contenu.",
+      captions: ["Âge", "Calendrier", "Exercices", "Genre", "Accueil", "Connexion", "Profil", "Inscription", "Poids", "Bienvenue"]
+    },
+    keyScreensTitle: "Design final",
+    keyScreens: ["Bienvenue", "Connexion", "Inscription", "Genre", "Âge", "Poids", "Poids (LB / KG)", "Accueil", "Exercices", "Calendrier", "Profil"],
+    styleGuide: {
+      text: "Une base sombre avec un seul accent orange vif, Poppins pour tout le texte, et des boutons arrondis utilisés de la même façon sur chaque écran.",
+      images: ["Couleurs principales", "Couleurs secondaires", "Typographie : Poppins", "Boutons"]
+    },
+    highlights: [
+      { title: "Une question à la fois", text: "Le genre, l'âge et le poids ont chacun leur écran avec un grand sélecteur à défilement : la configuration est rapide et facile sur un téléphone." },
+      { title: "Thème sombre, un seul accent", text: "L'orange est réservé aux actions et aux informations clés : les boutons et la valeur choisie ressortent toujours sur le fond sombre." }
+    ],
+    skills: ["Design UI", "Maquettes filaires", "Systèmes de design", "Mise en page mobile"],
+    outcome: [
+      "Un design complet et cohérent de 11 écrans, de l'écran de bienvenue jusqu'au profil",
+      "J'ai appris à quel point le design avance plus vite quand la mise en page est planifiée d'abord en maquettes filaires",
+      "J'ai construit mon premier petit système de design et vu comment réutiliser les mêmes couleurs, polices et boutons donne l'impression d'un seul produit"
+    ]
+  }
+};
+
+/* =====================================================================
+   LANGUAGE (English / French)
+   The page's English text is in index.html; the French text is below.
+   To change a French sentence, edit it here.
+   ===================================================================== */
+const UI = {
+  en: {
+    viewDetails: "View details", more: n => `+${n} more`, project: "Project",
+    prototype: "View prototype", live: "Live demo", code: "View code",
+    purpose: "Purpose", challenge: "The challenge", role: "My role", highlights: "Highlights",
+    flows: "User flows", wireframes: "Wireframes", wireframe: "Wireframe", screen: "screen",
+    keyScreens: "Key screens", styleGuide: "Style guide", stack: "Tech stack",
+    tools: "Tools used", skills: "Skills demonstrated", outcome: "Outcome",
+    prev: "Previous", next: "Next", others: "Other projects", close: "Close",
+    copy: "Copy email", copied: "Copied", selected: "Selected. Press Ctrl+C",
+    switchTo: "FR", switchLabel: "Afficher le site en français", switchLang: "fr",
+    pageTitle: "Liza Hamadi | Web Developer",
+    pageDesc: "Liza Hamadi, web developer in Ottawa. Projects, skills and contact."
+  },
+  fr: {
+    viewDetails: "Voir le projet", more: n => `+${n} autres`, project: "Projet",
+    prototype: "Voir le prototype", live: "Voir le site", code: "Voir le code",
+    purpose: "Objectif", challenge: "Le défi", role: "Mon rôle", highlights: "Points forts",
+    flows: "Parcours utilisateur", wireframes: "Maquettes filaires", wireframe: "Maquette filaire", screen: "écran",
+    keyScreens: "Écrans clés", styleGuide: "Guide de style", stack: "Pile technique",
+    tools: "Outils utilisés", skills: "Compétences démontrées", outcome: "Résultat",
+    prev: "Précédent", next: "Suivant", others: "Autres projets", close: "Fermer",
+    copy: "Copier le courriel", copied: "Copié", selected: "Sélectionné. Appuyez sur Ctrl+C",
+    switchTo: "EN", switchLabel: "View the site in English", switchLang: "en",
+    pageTitle: "Liza Hamadi | Développeuse web",
+    pageDesc: "Liza Hamadi, développeuse web à Ottawa. Projets, compétences et contact.",
+    page: {
+      "skip": "Aller au contenu principal",
+      "nav.work": "Projets", "nav.about": "À propos", "nav.skills": "Compétences", "nav.contact": "Contact",
+      "hero.kicker": "Développeuse web",
+      "hero.title": "Je crée des applications web propres et sécurisées<br><span>du design à la base de données.</span>",
+      "work.label": "Travaux choisis", "work.title": "Projets",
+      "work.lead": "Ouvrez un projet pour voir toute l'histoire : le problème, mon rôle, comment je l'ai construit et le résultat.",
+      "about.label": "À propos", "about.title": "Bonjour, moi c'est Liza.",
+      "about.copy": `<p>Je suis développeuse web et je termine le diplôme <strong>Développement Web et applications Internet</strong> au Collège Algonquin, que j'obtiendrai en décembre 2026.</p>
+        <p>De janvier à août 2026, j'ai travaillé à distance comme <strong>stagiaire coop en développement web à l'ACPM</strong>, où j'ai pu construire pour de vrais utilisateurs aux côtés d'une équipe de développement professionnelle.</p>
+        <p>J'aime les interfaces claires et accessibles, et mener un projet des premières maquettes filaires jusqu'au produit fini.</p>
+        <p>Je cherche un poste de développeuse junior où je pourrai continuer d'apprendre et livrer un travail qui compte. En dehors du code, vous me trouverez au <strong>volleyball</strong> ou en <strong>randonnée</strong>.</p>`,
+      "skills.label": "Compétences", "skills.title": "Avec quoi je travaille",
+      "skills.catalog": `<div class="group" style="--c:var(--violet)"><h3>Front-end</h3><ul><li>HTML et CSS</li><li>JavaScript</li><li>React et Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Accessibilité</li></ul></div>
+      <div class="group" style="--c:var(--teal)"><h3>Back-end</h3><ul><li>Node.js</li><li>PHP et Laravel</li><li>MySQL</li><li>API REST</li><li>PostgreSQL et Prisma</li><li>Authentification (JWT)</li></ul></div>
+      <div class="group" style="--c:var(--coral)"><h3>Outils</h3><ul><li>Git et GitHub</li><li>VS Code</li><li>Docker</li><li>Figma</li></ul></div>
+      <div class="group" style="--c:var(--lilac)"><h3>Savoir-être</h3><ul><li>Service à la clientèle</li><li>Travail d'équipe à distance</li><li>Communication claire</li></ul></div>`,
+      "contact.label": "Contact", "contact.title": "Travaillons ensemble.",
+      "contact.lead": "Je cherche un poste de développeuse junior à partir de décembre 2026. Le courriel est le moyen le plus rapide de me joindre.",
+      "contact.copy": "Copier le courriel", "contact.resume": "CV (PDF, en anglais)",
+      "footer.made": "Codé à la main en HTML, CSS et JavaScript",
+      "cs.back": "Retour au portfolio"
+    }
+  }
+};
+
+let lang = "en";
+const T = key => UI[lang][key];
+
+/* A project in the current language: the French text replaces the English, everything else stays. */
+function merge(base, over) {
+  if (over === undefined) return base;
+  if (Array.isArray(base) && Array.isArray(over)) {
+    return base.map((b, k) => typeof over[k] === "string" && b && typeof b === "object" ? { ...b, caption: over[k] }
+      : (b && typeof b === "object" && over[k] && typeof over[k] === "object") ? merge(b, over[k]) : (over[k] ?? b));
+  }
+  if (base && typeof base === "object" && over && typeof over === "object" && !Array.isArray(over)) {
+    const out = { ...base };
+    for (const k in over) out[k] = merge(base[k], over[k]);
+    return out;
+  }
+  return over;
+}
+const P = i => lang === "fr" ? merge(PROJECTS[i], PROJECTS_FR[PROJECTS[i].id]) : PROJECTS[i];
 /* ===================================================================== */
 
 const COLORS = ["#a99bff", "#3fe0c5", "#ff9a85"]; // accent per project, cycles
@@ -317,7 +586,10 @@ const coverHTML = p => {
 const grid = document.getElementById("projects");
 grid.classList.toggle("solo", PROJECTS.length === 1);
 grid.classList.toggle("duo", PROJECTS.length > 1 && PROJECTS.length % 2 === 0);
-PROJECTS.forEach((p, i) => {
+function renderCards() {
+grid.innerHTML = "";
+PROJECTS.forEach((base, i) => {
+  const p = P(i);
   const shown = (p.tags || []).slice(0, 3), extra = (p.tags || []).length - shown.length;
   const card = document.createElement("article");
   card.className = "pcard reveal";
@@ -328,16 +600,18 @@ PROJECTS.forEach((p, i) => {
     <div class="pbody">
       <h3>${esc(p.title)}</h3>
       <p class="sum">${esc(p.summary)}</p>
-      <ul class="tags">${shown.map(t => `<li>${esc(t)}</li>`).join("")}${extra > 0 ? `<li class="more">+${extra} more</li>` : ""}</ul>
+      <ul class="tags">${shown.map(t => `<li>${esc(t)}</li>`).join("")}${extra > 0 ? `<li class="more">${T("more")(extra)}</li>` : ""}</ul>
       ${metaList(p)}
       <span class="spacer"></span>
-      <button class="view" type="button">View details ${icon.arrow}</button>
+      <button class="view" type="button">${T("viewDetails")} ${icon.arrow}</button>
     </div>`;
   card.querySelector(".view").addEventListener("click", e => openProject(i, e.currentTarget));
   card.querySelector(".cover").addEventListener("click", () => openProject(i, card.querySelector(".view")));
   card.querySelector(".cover").style.cursor = "pointer";
   grid.append(card);
 });
+}
+renderCards();
 
 /* ---------- Case study window ---------- */
 const panel = document.getElementById("panel"), cs = document.getElementById("cs"), out = document.getElementById("cs-content");
@@ -351,18 +625,18 @@ function box(ic, title, inner) { return `<section class="box"><h3>${ic}${esc(tit
 
 function openProject(i, from) {
   current = i; if (from) opener = from;
-  const p = PROJECTS[i], L = p.links || {};
+  const p = P(i), L = p.links || {};
   cs.style.setProperty("--c", COLORS[i % COLORS.length]);
 
   const linkBtns = [
-    L.prototype && `<a class="linkbtn" href="${esc(L.prototype)}" target="_blank" rel="noopener">${icon.proto}View prototype</a>`,
-    L.live && `<a class="linkbtn" href="${esc(L.live)}" target="_blank" rel="noopener">${icon.live}${esc(L.liveLabel || "Live demo")}</a>`,
-    L.code && `<a class="linkbtn" href="${esc(L.code)}" target="_blank" rel="noopener">${icon.code}View code</a>`
+    L.prototype && `<a class="linkbtn" href="${esc(L.prototype)}" target="_blank" rel="noopener">${icon.proto}${T("prototype")}</a>`,
+    L.live && `<a class="linkbtn" href="${esc(L.live)}" target="_blank" rel="noopener">${icon.live}${esc(L.liveLabel || T("live"))}</a>`,
+    L.code && `<a class="linkbtn" href="${esc(L.code)}" target="_blank" rel="noopener">${icon.code}${T("code")}</a>`
   ].filter(Boolean);
 
   out.innerHTML = `
     <header class="cs-hero">
-      <p class="kind">${esc(p.type || "Project")}</p>
+      <p class="kind">${esc(p.type || T("project"))}</p>
       <h2 id="cs-title">${esc(p.title)}</h2>
       ${p.subtitle ? `<p class="sub">${esc(p.subtitle)}</p>` : ""}
       ${metaList(p)}
@@ -372,27 +646,27 @@ function openProject(i, from) {
       ${has(p.screens) ? shots(p.screens, Math.min(p.screens.length, 3), "16/10") : ""}
       ${linkBtns.length ? `<div class="links3">${linkBtns.join("")}</div>` : ""}
       ${(p.purpose || p.challenge) ? `<div class="two">
-        ${p.purpose ? box(icon.target, "Purpose", `<p>${esc(p.purpose)}</p>`) : ""}
-        ${p.challenge ? box(icon.bulb, "The challenge", `<p>${esc(p.challenge)}</p>`) : ""}
+        ${p.purpose ? box(icon.target, T("purpose"), `<p>${esc(p.purpose)}</p>`) : ""}
+        ${p.challenge ? box(icon.bulb, T("challenge"), `<p>${esc(p.challenge)}</p>`) : ""}
       </div>` : ""}
-      ${has(p.role) ? box(icon.user, "My role", `<ul class="bullets${p.role.length < 3 ? " one" : ""}">${p.role.map(r => `<li>${esc(r)}</li>`).join("")}</ul>`) : ""}
-      ${has(p.highlights) ? box(icon.palette, "Highlights", `<div class="hl">${p.highlights.map(h => `<div><h4>${esc(h.title)}</h4><p>${esc(h.text)}</p></div>`).join("")}</div>`) : ""}
-      ${has(p.flow) ? box(icon.flow, "User flows", `<div class="flows">${p.flow.map(f => `<div class="flow"><b>${esc(f.name)}</b><span>${esc(f.steps)}</span></div>`).join("")}</div>`) : ""}
-      ${wfList(p).length ? box(icon.screens, "Wireframes", `${p.wireframes.text ? `<p class="wf-intro">${esc(p.wireframes.text)}</p>` : ""}<div class="wf-strip">${wfList(p).map((src, k) => {
+      ${has(p.role) ? box(icon.user, T("role"), `<ul class="bullets${p.role.length < 3 ? " one" : ""}">${p.role.map(r => `<li>${esc(r)}</li>`).join("")}</ul>`) : ""}
+      ${has(p.highlights) ? box(icon.palette, T("highlights"), `<div class="hl">${p.highlights.map(h => `<div><h4>${esc(h.title)}</h4><p>${esc(h.text)}</p></div>`).join("")}</div>`) : ""}
+      ${has(p.flow) ? box(icon.flow, T("flows"), `<div class="flows">${p.flow.map(f => `<div class="flow"><b>${esc(f.name)}</b><span>${esc(f.steps)}</span></div>`).join("")}</div>`) : ""}
+      ${wfList(p).length ? box(icon.screens, T("wireframes"), `${p.wireframes.text ? `<p class="wf-intro">${esc(p.wireframes.text)}</p>` : ""}<div class="wf-strip">${wfList(p).map((src, k) => {
         const cap = (p.wireframes.captions || [])[k] || "";
-        return `<figure><a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="Wireframe: ${esc(cap || "screen " + (k + 1))}" loading="lazy"></a>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
+        return `<figure><a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${T("wireframe")}: ${esc(cap || T("screen") + " " + (k + 1))}" loading="lazy"></a>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
       }).join("")}</div>`) : ""}
-      ${has(p.keyScreens) ? box(icon.screens, p.keyScreensTitle || "Key screens", `<div class="phone-grid">${p.keyScreens.map(s => `<figure><a href="${esc(s.src)}" target="_blank" rel="noopener">${img(s.src, s.caption, "Add a screen")}</a>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`) : ""}
-      ${p.styleGuide && has(p.styleGuide.images) ? box(icon.palette, "Style guide", `${p.styleGuide.text ? `<p class="wf-intro">${esc(p.styleGuide.text)}</p>` : ""}<div class="guide-grid">${p.styleGuide.images.map(s => `<figure><a href="${esc(s.src)}" target="_blank" rel="noopener">${img(s.src, s.caption, "")}</a>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`) : ""}
-      ${has(p.stack) ? box(icon.tool, "Tech stack", `<dl class="stack-table">${p.stack.map(r => `<div><dt>${esc(r.layer)}</dt><dd>${esc(r.choice)}</dd></div>`).join("")}</dl>`) : ""}
+      ${has(p.keyScreens) ? box(icon.screens, p.keyScreensTitle || T("keyScreens"), `<div class="phone-grid">${p.keyScreens.map(s => `<figure><a href="${esc(s.src)}" target="_blank" rel="noopener">${img(s.src, s.caption, "Add a screen")}</a>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`) : ""}
+      ${p.styleGuide && has(p.styleGuide.images) ? box(icon.palette, T("styleGuide"), `${p.styleGuide.text ? `<p class="wf-intro">${esc(p.styleGuide.text)}</p>` : ""}<div class="guide-grid">${p.styleGuide.images.map(s => `<figure><a href="${esc(s.src)}" target="_blank" rel="noopener">${img(s.src, s.caption, "")}</a>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`) : ""}
+      ${has(p.stack) ? box(icon.tool, T("stack"), `<dl class="stack-table">${p.stack.map(r => `<div><dt>${esc(r.layer)}</dt><dd>${esc(r.choice)}</dd></div>`).join("")}</dl>`) : ""}
       ${(has(p.tools) || has(p.skills)) ? `<div class="two">
-        ${has(p.tools) ? box(icon.tool, "Tools used", chips(p.tools, "stack accent")) : ""}
-        ${has(p.skills) ? box(icon.star, "Skills demonstrated", chips(p.skills)) : ""}
+        ${has(p.tools) ? box(icon.tool, T("tools"), chips(p.tools, "stack accent")) : ""}
+        ${has(p.skills) ? box(icon.star, T("skills"), chips(p.skills)) : ""}
       </div>` : ""}
-      ${has(p.outcome) ? box(icon.rocket, "Outcome", `<ul class="bullets one">${p.outcome.map(o => `<li>${esc(o)}</li>`).join("")}</ul>`) : ""}
-      ${PROJECTS.length > 1 ? `<nav class="cs-nav" aria-label="Other projects">
-        <button type="button" id="cs-prev" ${i === 0 ? "disabled" : ""}>← ${i > 0 ? esc(PROJECTS[i - 1].title) : "Previous"}</button>
-        <button type="button" id="cs-next" ${i === PROJECTS.length - 1 ? "disabled" : ""}>${i < PROJECTS.length - 1 ? esc(PROJECTS[i + 1].title) : "Next"} →</button>
+      ${has(p.outcome) ? box(icon.rocket, T("outcome"), `<ul class="bullets one">${p.outcome.map(o => `<li>${esc(o)}</li>`).join("")}</ul>`) : ""}
+      ${PROJECTS.length > 1 ? `<nav class="cs-nav" aria-label="${T("others")}">
+        <button type="button" id="cs-prev" ${i === 0 ? "disabled" : ""}>← ${i > 0 ? esc(P(i - 1).title) : T("prev")}</button>
+        <button type="button" id="cs-next" ${i === PROJECTS.length - 1 ? "disabled" : ""}>${i < PROJECTS.length - 1 ? esc(P(i + 1).title) : T("next")} →</button>
       </nav>` : ""}
     </div>`;
   out.querySelector("#cs-prev")?.addEventListener("click", () => openProject(clamp(current - 1, 0, PROJECTS.length - 1)));
@@ -432,11 +706,45 @@ if (!reduce && "IntersectionObserver" in window) {
 const copyBtn = document.getElementById("copy");
 copyBtn.addEventListener("click", () => {
   const addr = document.getElementById("addr");
-  const done = () => { copyBtn.textContent = "Copied"; setTimeout(() => (copyBtn.textContent = "Copy email"), 1800); };
+  const done = () => { copyBtn.textContent = T("copied"); setTimeout(() => (copyBtn.textContent = T("copy")), 1800); };
   const fallback = () => {
     const range = document.createRange(); range.selectNodeContents(addr);
     const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
-    copyBtn.textContent = "Selected. Press Ctrl+C";
+    copyBtn.textContent = T("selected");
   };
   try { navigator.clipboard.writeText(addr.textContent.trim()).then(done, fallback); } catch (e) { fallback(); }
 });
+
+/* ---------- Language switch ---------- */
+const pageEn = {};
+document.querySelectorAll("[data-i18n]").forEach(el => (pageEn[el.dataset.i18n] = el.innerHTML));
+const langBtn = document.getElementById("lang");
+
+function setLang(next, save = true) {
+  lang = next === "fr" ? "fr" : "en";
+  document.documentElement.lang = lang;
+  document.title = T("pageTitle");
+  document.querySelector('meta[name="description"]')?.setAttribute("content", T("pageDesc"));
+  const page = UI.fr.page;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    el.innerHTML = lang === "fr" && page[k] ? page[k] : pageEn[k];
+  });
+  document.getElementById("cs-close").setAttribute("aria-label", T("close"));
+  langBtn.textContent = T("switchTo");
+  langBtn.setAttribute("lang", T("switchLang"));
+  langBtn.setAttribute("aria-label", T("switchLabel"));
+  renderCards();
+  if (panel.open) openProject(current);
+  if (save) { try { localStorage.setItem("lang", lang); } catch (e) {} }
+}
+langBtn.addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
+
+/* Start: ?lang=fr in the link, then the visitor's last choice, then their browser language. */
+(() => {
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  const start = fromUrl || saved || ((navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en");
+  if (start === "fr") setLang("fr", false);
+})();
