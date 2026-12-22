@@ -512,7 +512,7 @@ const UI = {
       <div class="group" style="--c:var(--lilac)"><h3>Savoir-être</h3><ul><li>Service à la clientèle</li><li>Travail d'équipe à distance</li><li>Communication claire</li></ul></div>`,
       "contact.label": "Contact", "contact.title": "Travaillons ensemble.",
       "contact.lead": "Je cherche un poste de développeuse full-stack ou web junior. Le courriel est le moyen le plus rapide de me joindre.",
-      "contact.copy": "Copier le courriel", "contact.resume": "CV (PDF, en anglais)",
+      "contact.copy": "Copier le courriel", "contact.resume": "CV (PDF)",
       "footer.made": "Codé à la main en HTML, CSS et JavaScript",
       "cs.back": "Retour au portfolio"
     }
@@ -730,6 +730,7 @@ function setLang(next, save = true) {
     const k = el.dataset.i18n;
     el.innerHTML = lang === "fr" && page[k] ? page[k] : pageEn[k];
   });
+  document.querySelector('[data-i18n="contact.resume"]')?.setAttribute("href", lang === "fr" ? "resume-fr.pdf" : "resume.pdf");
   document.getElementById("cs-close").setAttribute("aria-label", T("close"));
   langBtn.textContent = T("switchTo");
   langBtn.setAttribute("lang", T("switchLang"));
